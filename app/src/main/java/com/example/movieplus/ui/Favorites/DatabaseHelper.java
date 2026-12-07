@@ -91,10 +91,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 //        db.close();
     }
 
-    public boolean isFavorite(String url) {
+    public boolean isFavorite(String movieName) {
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(TABLE_FAVORITES, null, COLUMN_URL + " = ?",
-                new String[]{url}, null, null, null);
+        Cursor cursor = db.query(TABLE_FAVORITES, null, COLUMN_NAME + " = ?",
+                new String[]{movieName}, null, null, null);
         boolean isFavorite = cursor.getCount() > 0;
         cursor.close();
         return isFavorite;

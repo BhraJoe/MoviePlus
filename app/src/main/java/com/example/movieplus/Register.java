@@ -32,6 +32,7 @@ public class Register extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mAuth = FirebaseAuth.getInstance();
 
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();

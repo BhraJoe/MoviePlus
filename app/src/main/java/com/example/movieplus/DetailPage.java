@@ -45,6 +45,10 @@ public class DetailPage extends AppCompatActivity {
 
         Intent intent = getIntent();
         String[] Product = intent.getStringArrayExtra("Product");
+        if (Product == null || Product.length < 5) {
+            finish();
+            return;
+        }
 
         Name = findViewById(R.id.textView13);
         Desc = findViewById(R.id.textView14);

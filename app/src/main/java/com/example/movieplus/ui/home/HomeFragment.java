@@ -78,6 +78,14 @@ public class HomeFragment extends Fragment implements SelectedHomeItem {
         arrayList.add(new PlaceholderContent("Sistas","","Title",R.drawable.image86,"https://www.youtube.com/embed/Isvy2gILyo0?si=DazJycY_tGmWOV6i"));
         arrayList.add(new PlaceholderContent("Supacell","","Title",R.drawable.image91,"https://www.youtube.com/embed/Frmk94Etedo?si=ow-hA_qSixZON4Gs"));
 
+        PlaceholderContent featured = arrayList.get(0);
+        binding.featuredTitle.setText(featured.getName());
+        binding.featuredDescription.setText(featured.getDesc());
+        binding.featuredImage.setImageResource(featured.getImage_url());
+        View.OnClickListener openFeatured = v -> OnItemSelected(featured);
+        binding.featuredPlay.setOnClickListener(openFeatured);
+        binding.featuredInfo.setOnClickListener(openFeatured);
+
 
 
 
@@ -161,7 +169,7 @@ public class HomeFragment extends Fragment implements SelectedHomeItem {
 
 
         // Set the adapter
-        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
+        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 2));
         adapter1 = new MyItemRecyclerViewAdapter(arrayList,this);
         recyclerView.setAdapter(adapter1);
         SearchView();

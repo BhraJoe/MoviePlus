@@ -177,7 +177,7 @@ public class GalleryFragment extends Fragment implements SelectedHomeItem {
 
 
         // Set the adapter
-        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
+        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 2));
         adapter1 = new MyItemRecyclerViewAdapter(arrayList,this);
         recyclerView.setAdapter(adapter1);
         SearchView();

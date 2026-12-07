@@ -37,6 +37,7 @@ public class SlideshowFragment extends Fragment implements SelectedHomeItem {
 
         binding = FragmentGalleryBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
+        binding.catalogTitle.setText("Cartoons");
 
 
 
@@ -90,7 +91,7 @@ public class SlideshowFragment extends Fragment implements SelectedHomeItem {
 
 
         // Set the adapter
-        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
+        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 2));
         adapter1 = new MyItemRecyclerViewAdapter(arrayList,this);
         recyclerView.setAdapter(adapter1);
         SearchView();

@@ -41,7 +41,7 @@ public class MyItemRecyclerViewAdapter extends RecyclerView.Adapter<MyItemRecycl
         PlaceholderContent content = mValues.get(position);
         holder.imageView.setImageResource(content.getImage_url());
         holder.textView.setText(content.getName());
-        holder.imageView.setOnClickListener(new View.OnClickListener() {
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 selectedHomeItem.OnItemSelected(content);

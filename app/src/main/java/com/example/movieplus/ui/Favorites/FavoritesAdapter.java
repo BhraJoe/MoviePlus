@@ -60,9 +60,6 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.View
                 notifyItemRemoved(position);
                 notifyItemRangeChanged(position, favorites.size());
                 Toast.makeText( v.getContext(), "Removed from favorites", Toast.LENGTH_SHORT ).show();
-                Intent intent = new Intent(v.getContext(), HomeFragment.class);
-                intent.putExtra("name", movie.getName());
-                v.getContext().startActivity(intent);
             } catch (Exception e) {
 //                Intent intent = new Intent(v.getContext(), GalleryFragment.class);
 //                v.getContext().startActivity(intent);

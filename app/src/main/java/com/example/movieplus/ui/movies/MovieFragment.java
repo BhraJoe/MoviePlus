@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
@@ -108,7 +109,7 @@ public class MovieFragment extends Fragment implements SelectedHomeItem {
         arrayList.add(new PlaceholderContent("Sistas","","Title",R.drawable.image86,"https://www.youtube.com/embed/cgnf6fXAuPw?si=z3o4Pg9pbDFdTk45"));
         arrayList.add(new PlaceholderContent("Supacell","","Title",R.drawable.image91,"https://www.youtube.com/embed/Frmk94Etedo?si=ow-hA_qSixZON4Gs"));
 
-        recyclerView.setLayoutManager(new GridLayoutManager(getActivity(), mColumnCount));
+        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
         recyclerView.setAdapter(new MyItemRecyclerViewAdapter(arrayList,this));
 
 //        SearchView();
@@ -158,7 +159,7 @@ public class MovieFragment extends Fragment implements SelectedHomeItem {
         arrayList2.add(new PlaceholderContent("Rebel Moon Part Two: The Scargiver","","Title",R.drawable.image20,"https://www.youtube.com/embed/UEJuNHOd8Dw?si=GxgsWVVw41EChAeH"));
 
 
-        recyclerView2.setLayoutManager(new GridLayoutManager(getActivity(), 2, GridLayoutManager.VERTICAL, false));
+        recyclerView2.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
         recyclerView2.setAdapter(new MyItemRecyclerViewAdapter(arrayList2,this));
 //        SearchView();
 
@@ -210,7 +211,7 @@ public class MovieFragment extends Fragment implements SelectedHomeItem {
         arrayList3.add(new PlaceholderContent("6 Hours Away"," An Ex-Marine must assassinate the" +
                 " six rivals of the Cartel leader who kidnapped his wife, or never" +
                 " see her again.","Title",R.drawable.image54,"https://www.youtube.com/embed/Z9rcVX8GZww?si=dgMqz_8YeFG9tWpK"));
-        recyclerView3.setLayoutManager(new GridLayoutManager(getActivity(), 2, GridLayoutManager.VERTICAL, false));
+        recyclerView3.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
         recyclerView3.setAdapter(new MyItemRecyclerViewAdapter(arrayList3,this));
 
 //        SearchView();

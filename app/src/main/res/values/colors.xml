@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="cinema_background">#090B10</color>
+    <color name="cinema_surface">#11141C</color>
+    <color name="cinema_surface_elevated">#191D28</color>
+    <color name="cinema_text">#F7F8FC</color>
+    <color name="cinema_text_secondary">#A7ADBA</color>
+    <color name="cinema_accent">#FF4D67</color>
+    <color name="cinema_accent_dark">#C9344D</color>
+    <color name="cinema_outline">#303544</color>
 </resources>

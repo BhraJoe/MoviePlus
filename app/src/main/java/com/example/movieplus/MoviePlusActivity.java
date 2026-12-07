@@ -46,6 +46,29 @@ public class MoviePlusActivity extends AppCompatActivity implements NavigationVi
         setContentView(binding.getRoot());
         toolbar = binding.appBarMoviePlus.toolbar;
         setSupportActionBar(binding.appBarMoviePlus.toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("MoviePlus");
+        }
+        binding.appBarMoviePlus.bottomNavigation.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.nav_home) {
+                navigationView.setCheckedItem(R.id.nav_home);
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new HomeFragment()).commit();
+                return true;
+            } else if (item.getItemId() == R.id.nav_gallery) {
+                navigationView.setCheckedItem(R.id.nav_gallery);
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new GalleryFragment()).commit();
+                return true;
+            } else if (item.getItemId() == R.id.nav_slideshow) {
+                navigationView.setCheckedItem(R.id.nav_slideshow);
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new SlideshowFragment()).commit();
+                return true;
+            } else if (item.getItemId() == R.id.nav_favorites) {
+                navigationView.setCheckedItem(R.id.nav_favorites);
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new FavoritesFragment()).commit();
+                return true;
+            }
+            return false;
+        });
 
 //        binding.appBarMoviePlus.fab.setOnClickListener(new View.OnClickListener() {
 //            @Override
@@ -65,6 +88,7 @@ public class MoviePlusActivity extends AppCompatActivity implements NavigationVi
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new HomeFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_home);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_home);
         }
     }
 
@@ -106,26 +130,31 @@ public class MoviePlusActivity extends AppCompatActivity implements NavigationVi
         if (item.getItemId() == R.id.nav_home) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new HomeFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_home);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_home);
 
 
         }else if (item.getItemId() == R.id.nav_gallery){
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new GalleryFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_gallery);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_gallery);
 
 
         }else if (item.getItemId() == R.id.nav_movie) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new MovieFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_movie);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_movie);
 
 
         }else if (item.getItemId() == R.id.nav_favorites) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new FavoritesFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_favorites);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_favorites);
 
 
         }else if (item.getItemId() == R.id.nav_slideshow) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainerView, new SlideshowFragment()).commit();
             navigationView.setCheckedItem(R.id.nav_slideshow);
+            binding.appBarMoviePlus.bottomNavigation.setSelectedItemId(R.id.nav_slideshow);
 
 
         }else if (item.getItemId() == R.id.nav_logout) {

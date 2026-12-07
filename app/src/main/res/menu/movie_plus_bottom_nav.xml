@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/tvshow50"
+        android:title="Home" />
+    <item
+        android:id="@+id/nav_gallery"
+        android:icon="@drawable/movies50"
+        android:title="Movies" />
+    <item
+        android:id="@+id/nav_slideshow"
+        android:icon="@drawable/cartoonnetwork"
+        android:title="Kids" />
+    <item
+        android:id="@+id/nav_favorites"
+        android:icon="@drawable/favorites50"
+        android:title="My List" />
+</menu>
