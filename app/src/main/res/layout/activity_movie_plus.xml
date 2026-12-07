@@ -5,6 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/cinema_background"
     android:fitsSystemWindows="true"
     tools:openDrawer="start">
 
@@ -19,7 +20,12 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="@color/cinema_surface"
         android:fitsSystemWindows="true"
+        app:itemIconTint="@color/cinema_accent"
+        app:itemTextColor="@color/cinema_text"
+        app:itemShapeFillColor="#22FF4D67"
+        app:itemShapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium"
         app:headerLayout="@layout/nav_header_movie_plus"
         app:menu="@menu/activity_movie_plus_drawer" />
 

@@ -35,6 +35,7 @@ public class Login extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
+        mAuth = FirebaseAuth.getInstance();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -121,28 +122,33 @@ public class Login extends AppCompatActivity {
 //                                        updateUI(null);
                                     }
                                 }
+
                             });
                 } catch (Exception e) {
                     Toast.makeText(this,e.toString(), Toast.LENGTH_SHORT).show();
                 }
 
 
+            }else {
+                Toast.makeText(this, "All Fields Required", Toast.LENGTH_SHORT).show();
             }
 
-            }
-
-
-
-
-
+        }else {
+            Toast.makeText(this, "All Fields Required", Toast.LENGTH_SHORT).show();
         }
+
+
+
+
+
+    }
 
 
     private void updateUI(FirebaseUser firebaseUser) {
 
         try {
 
-            Toast.makeText(this, "LogIn Successful", Toast.LENGTH_SHORT).show();
+//            Toast.makeText(this, "LogIn Successful", Toast.LENGTH_SHORT).show();
 
             Intent intent1 = new Intent(getApplicationContext(), MoviePlusActivity.class);
             startActivity(intent1);
@@ -157,11 +163,9 @@ public class Login extends AppCompatActivity {
     public void onStart() {
         super.onStart();
         // Check if user is signed in (non-null) and update UI accordingly.
-        try {
-            FirebaseUser currentUser = mAuth.getCurrentUser();
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+        if (currentUser != null) {
             updateUI(currentUser);
-        } catch (Exception e) {
-//            Toast.makeText(this, e.toString(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -176,4 +180,12 @@ public class Login extends AppCompatActivity {
         Intent intent = new Intent(getApplicationContext(),Login.class);
         startActivity(intent);
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+    }
+
+
 }

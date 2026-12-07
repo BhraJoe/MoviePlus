@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_cinema_glow"
     tools:context=".LoginRegisterPage">
 
     <ScrollView
@@ -14,80 +15,99 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="72dp"
+                android:gravity="center"
+                android:text="MOVIEPLUS"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13sp"
+                android:letterSpacing="0.32"
+                android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/imageView"
-                android:layout_width="wrap_content"
-                android:layout_height="391dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_marginBottom="30dp"
-                android:src="@drawable/image1" />
+                android:layout_width="match_parent"
+                android:layout_height="330dp"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="20dp"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/wallpaper2"
+                android:background="@drawable/bg_premium_card"
+                android:clipToOutline="true" />
 
             <TextView
-                android:id="@+id/textView9"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:layout_marginRight="30dp"
-                android:gravity="center"
-                android:text="@string/Discover"
-                android:textColor="#3F51B5"
-                android:textSize="45dp"
+                android:text="Cinema, curated."
+                android:textColor="@color/cinema_text"
+                android:textSize="34sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/textView11"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
-                android:layout_marginTop="30dp"
-                android:layout_marginRight="20dp"
-                android:gravity="center"
-                android:text="@string/Explore"
-                android:textSize="17dp"
-                android:textStyle="bold" />
+                android:layout_marginTop="8dp"
+                android:text="Discover standout movies, shows and animated favorites."
+                android:textColor="@color/cinema_text_secondary"
+                android:textSize="16sp" />
+
+<!--            <TextView-->
+<!--                android:id="@+id/textView9"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginLeft="30dp"-->
+<!--                android:layout_marginRight="30dp"-->
+<!--                android:gravity="center"-->
+<!--                android:text="@string/Discover"-->
+<!--                android:textColor="#3F51B5"-->
+<!--                android:textSize="45dp"-->
+<!--                android:textStyle="bold" />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/textView11"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginLeft="20dp"-->
+<!--                android:layout_marginTop="30dp"-->
+<!--                android:layout_marginRight="20dp"-->
+<!--                android:gravity="center"-->
+<!--                android:text="@string/Explore"-->
+<!--                android:textSize="17dp"-->
+<!--                android:textStyle="bold" />-->
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_marginTop="30dp"
                 android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/login"
-                    android:layout_width="188dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="40dp"
-                    android:layout_marginRight="10dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="#495FC1"
-                    android:paddingLeft="35dp"
-                    android:paddingTop="20dp"
-                    android:paddingRight="35dp"
-                    android:paddingBottom="20dp"
+                    android:paddingVertical="16dp"
                     android:text="@string/Log"
-                    android:textColor="#F6FFFFFF"
-                    android:textColorHighlight="#570606"
-                    android:textSize="25dp"
-                    android:textStyle="bold" />
+                    android:textSize="16sp" />
 
                 <Button
                     android:id="@+id/register"
-                    android:layout_width="181dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="40dp"
-                    android:layout_marginRight="10dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="#495FC1"
-                    android:paddingTop="20dp"
-                    android:paddingBottom="20dp"
+                    android:paddingVertical="16dp"
+                    style="@style/Widget.MoviePlus.OutlinedButton"
                     android:text="@string/Register"
-                    android:textColor="#F6FFFFFF"
-                    android:textSize="25dp"
-                    android:textStyle="bold" />
+                    android:textSize="16sp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

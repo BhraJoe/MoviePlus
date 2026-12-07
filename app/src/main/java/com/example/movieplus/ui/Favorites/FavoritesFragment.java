@@ -1,72 +1,103 @@
 package com.example.movieplus.ui.Favorites;
 
-import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-
 import com.example.movieplus.R;
-import com.example.movieplus.ui.Favorites.placeholder.PlaceholderContent;
+import com.example.movieplus.webpages.YouTubeVideoActivity;
 
-/**
- * A fragment representing a list of Items.
- */
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class FavoritesFragment extends Fragment {
-
-    // TODO: Customize parameter argument names
-    private static final String ARG_COLUMN_COUNT = "column-count";
-    // TODO: Customize parameters
-    private int mColumnCount = 1;
-
-    /**
-     * Mandatory empty constructor for the fragment manager to instantiate the
-     * fragment (e.g. upon screen orientation changes).
-     */
-    public FavoritesFragment() {
-    }
-
-    // TODO: Customize parameter initialization
-    @SuppressWarnings("unused")
-    public static FavoritesFragment newInstance(int columnCount) {
-        FavoritesFragment fragment = new FavoritesFragment();
-        Bundle args = new Bundle();
-        args.putInt(ARG_COLUMN_COUNT, columnCount);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        if (getArguments() != null) {
-            mColumnCount = getArguments().getInt(ARG_COLUMN_COUNT);
-        }
-    }
+    private RecyclerView recyclerView;
+    private FavoritesAdapter adapter;
+    private DatabaseHelper dbHelper;
+    private List<Movie> favorites = new ArrayList<>();
+    private TextView emptyStateText;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_favorites_list, container, false);
+        View view = inflater.inflate(R.layout.fragment_favorites, container, false);
 
-        // Set the adapter
-        if (view instanceof RecyclerView) {
-            Context context = view.getContext();
-            RecyclerView recyclerView = (RecyclerView) view;
-            if (mColumnCount <= 1) {
-                recyclerView.setLayoutManager(new LinearLayoutManager(context));
-            } else {
-                recyclerView.setLayoutManager(new GridLayoutManager(context, mColumnCount));
+
+        recyclerView = view.findViewById(R.id.favoritesRecyclerView);
+        emptyStateText = view.findViewById(R.id.emptyStateText);
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(),2));
+        adapter = new FavoritesAdapter(favorites, new FavoritesAdapter.OnFavoriteClickListener() {
+            @Override
+            public void onFavoriteClick(Movie movie) {
+
+                // Handle favorite click
+                Log.d("FAVORITE_CLICK", "Favorite clicked for movie: " + movie.getName());
+                dbHelper.removeFavorite(movie.getName());
+                loadFavorites();
             }
-            recyclerView.setAdapter(new MyItemRecyclerViewAdapter(PlaceholderContent.ITEMS));
-        }
+        });
+        recyclerView.setAdapter(adapter);
+        dbHelper = new DatabaseHelper(getContext());
+
         return view;
+    }
+
+    private void loadFavorites() {
+        favorites.clear();
+        favorites.addAll(dbHelper.getAllFavorites());
+        adapter.notifyDataSetChanged();
+
+        // Check if favorites is empty and update UI accordingly
+        if (favorites.isEmpty()) {
+            // Show empty state message and hide recyclerView
+            if (emptyStateText != null) {
+                emptyStateText.setVisibility(View.VISIBLE);
+            }
+            if (recyclerView != null) {
+                recyclerView.setVisibility(View.GONE);
+            }
+            Toast.makeText(getContext(), "No favorites found", Toast.LENGTH_SHORT).show();
+            Log.d("FAVORITES", "No favorites found");
+        } else {
+            // Show recyclerView and hide empty state message
+            if (emptyStateText != null) {
+                emptyStateText.setVisibility(View.GONE);
+            }
+            if (recyclerView != null) {
+                recyclerView.setVisibility(View.VISIBLE);
+            }
+
+
+
+            // Log for debugging
+        Log.d("FAVORITES", "Loaded " + favorites.size() + " favorites");
+        for (Movie movie : favorites) {
+            Log.d( "FAVORITES", "Movie: " + movie.getName() );
+
+            }
+        }
+    }
+
+//    @Override
+//    public void onDestroyView() {
+//        dbHelper.close();
+//        super.onDestroyView();
+//    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadFavorites();
     }
 }
